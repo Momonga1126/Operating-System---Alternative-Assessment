@@ -55,7 +55,7 @@ public class SchedulingSimulator extends JFrame {
     private final DiskPanel clookPanel = new DiskPanel(false);
 
     public SchedulingSimulator() {
-        super("ScheduleLab — Scheduling Studio");
+        super("Scheduling Studio");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(1120, 740));
         setSize(1360, 860);
@@ -95,47 +95,31 @@ public class SchedulingSimulator extends JFrame {
         };
         side.setOpaque(false);
         side.setPreferredSize(new Dimension(256, 0));
-        side.setBorder(new EmptyBorder(24, 16, 18, 16));
+        side.setBorder(new EmptyBorder(18, 16, 16, 16));
         side.setLayout(new BoxLayout(side, BoxLayout.Y_AXIS));
 
-        // Brand
-        JPanel brand = new JPanel(new BorderLayout(12, 0));
-        brand.setOpaque(false);
-        brand.setAlignmentX(LEFT_ALIGNMENT);
-        brand.setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
-        brand.setBorder(new EmptyBorder(0, 6, 0, 0));
-        brand.add(new LogoMark(), BorderLayout.WEST);
-        JPanel bt = new JPanel();
-        bt.setOpaque(false);
-        bt.setLayout(new BoxLayout(bt, BoxLayout.Y_AXIS));
-        JLabel name = new JLabel("ScheduleLab");
-        name.setForeground(WHITE);
-        name.setFont(BASE.deriveFont(Font.BOLD, 17f));
-        JLabel small = new JLabel("CPU & Disk Simulator");
-        small.setForeground(new Color(148, 163, 189));
-        small.setFont(BASE.deriveFont(Font.PLAIN, 11f));
-        bt.add(Box.createVerticalGlue()); bt.add(name); bt.add(Box.createVerticalStrut(1)); bt.add(small); bt.add(Box.createVerticalGlue());
-        brand.add(bt, BorderLayout.CENTER);
-        side.add(brand);
-        side.add(Box.createVerticalStrut(30));
-
         side.add(sideLabel("WORKSPACE"));
-        side.add(Box.createVerticalStrut(8));
+        side.add(Box.createVerticalStrut(6));
         side.add(navButton("Overview", "home", "home", null));
-        side.add(Box.createVerticalStrut(24));
+        side.add(Box.createVerticalStrut(16));
 
         side.add(sideLabel("CPU SCHEDULING"));
-        side.add(Box.createVerticalStrut(8));
+        side.add(Box.createVerticalStrut(6));
         side.add(navButton("FCFS", "fcfs", "fcfs", "CPU"));
         side.add(Box.createVerticalStrut(4));
         side.add(navButton("Round Robin", "rr", "rr", "CPU"));
-        side.add(Box.createVerticalStrut(24));
+        side.add(Box.createVerticalStrut(16));
 
         side.add(sideLabel("DISK SCHEDULING"));
-        side.add(Box.createVerticalStrut(8));
+        side.add(Box.createVerticalStrut(6));
         side.add(navButton("C-SCAN", "cscan", "cscan", "DISK"));
         side.add(Box.createVerticalStrut(4));
         side.add(navButton("C-LOOK", "clook", "clook", "DISK"));
+        side.add(Box.createVerticalStrut(16));
+
+        side.add(sideLabel("PROJECT"));
+        side.add(Box.createVerticalStrut(6));
+        side.add(new NavItem("About", "about", null, this::showAboutDialog));
         side.add(Box.createVerticalGlue());
 
         // Footer status card
@@ -157,9 +141,9 @@ public class SchedulingSimulator extends JFrame {
         };
         info.setOpaque(false);
         info.setAlignmentX(LEFT_ALIGNMENT);
-        info.setMaximumSize(new Dimension(Integer.MAX_VALUE, 82));
+        info.setMaximumSize(new Dimension(Integer.MAX_VALUE, 78));
         info.setLayout(new BoxLayout(info, BoxLayout.Y_AXIS));
-        info.setBorder(new EmptyBorder(12, 34, 12, 12));
+        info.setBorder(new EmptyBorder(10, 34, 10, 12));
         JLabel version = new JLabel("Simulator ready");
         version.setForeground(new Color(226, 232, 240));
         version.setFont(BASE.deriveFont(Font.BOLD, 12f));
@@ -196,8 +180,8 @@ public class SchedulingSimulator extends JFrame {
         NavItem(String text, String icon, String tag, Runnable action) {
             this.text = text; this.icon = icon; this.tag = tag;
             setAlignmentX(LEFT_ALIGNMENT);
-            Dimension d = new Dimension(Integer.MAX_VALUE, 40);
-            setMaximumSize(d); setPreferredSize(new Dimension(220, 40)); setMinimumSize(new Dimension(100, 40));
+            Dimension d = new Dimension(Integer.MAX_VALUE, 36);
+            setMaximumSize(d); setPreferredSize(new Dimension(220, 36)); setMinimumSize(new Dimension(100, 36));
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             setFocusable(true);
             addMouseListener(new MouseAdapter() {
@@ -225,7 +209,7 @@ public class SchedulingSimulator extends JFrame {
                 g2.setColor(alpha(BLUE, 90));
                 g2.drawRoundRect(0, 0, w - 1, h - 1, 12, 12);
                 g2.setColor(new Color(0x7F, 0x95, 0xFF));
-                g2.fillRoundRect(0, 9, 4, h - 18, 4, 4);
+                g2.fillRoundRect(0, 8, 4, h - 16, 4, 4);
             } else if (hover) {
                 g2.setColor(new Color(255, 255, 255, 16));
                 g2.fillRoundRect(0, 0, w, h, 12, 12);
@@ -306,28 +290,97 @@ public class SchedulingSimulator extends JFrame {
                 g.drawLine((int) (3 * u), (int) (11.8 * u), (int) (5.2 * u), (int) (9.8 * u));
                 break;
             }
+            case "about": {
+                int d = (int) Math.round(14 * u), o = (int) Math.round(2 * u);
+                g.drawOval(o, o, d, d);
+                g.fill(new java.awt.geom.Ellipse2D.Double(8.1 * u, 5.2 * u, 1.8 * u, 1.8 * u));
+                g.drawLine((int) Math.round(9 * u), (int) Math.round(8.6 * u), (int) Math.round(9 * u), (int) Math.round(12.6 * u));
+                break;
+            }
             default: g.drawOval(2, 2, s - 4, s - 4);
         }
         g.dispose();
     }
 
-    /** Gradient app logo tile. */
-    private static class LogoMark extends JComponent {
-        LogoMark() { setPreferredSize(new Dimension(38, 38)); }
-        protected void paintComponent(Graphics g) {
-            Graphics2D g2 = smooth(g);
-            g2.setPaint(new GradientPaint(0, 0, new Color(0x6D, 0x86, 0xFF), 38, 38, new Color(0x3E, 0x4F, 0xD6)));
-            g2.fillRoundRect(0, 0, 37, 37, 12, 12);
-            g2.setColor(new Color(255, 255, 255, 40));
-            g2.drawRoundRect(0, 0, 37, 37, 12, 12);
-            g2.setColor(WHITE);
-            g2.fillRoundRect(8, 9, 11, 5, 3, 3);
-            g2.setColor(new Color(255, 255, 255, 215));
-            g2.fillRoundRect(13, 17, 13, 5, 3, 3);
-            g2.setColor(new Color(255, 255, 255, 160));
-            g2.fillRoundRect(19, 25, 10, 5, 3, 3);
-            g2.dispose();
-        }
+    private void showAboutDialog() {
+        JDialog dialog = new JDialog(this, "About — OS Scheduling Simulator", false);
+        dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        dialog.setResizable(false);
+
+        JPanel root = new JPanel(new BorderLayout(0, 14));
+        root.setBackground(BG);
+        root.setBorder(new EmptyBorder(20, 22, 18, 22));
+
+        JPanel header = new JPanel();
+        header.setOpaque(false);
+        header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
+        JLabel title = new JLabel("About");
+        title.setFont(BASE.deriveFont(Font.BOLD, 24f));
+        title.setForeground(TEXT);
+        JLabel subtitle = new JLabel("CPU & Disk Scheduling Simulator");
+        subtitle.setFont(BASE.deriveFont(Font.PLAIN, 13f));
+        subtitle.setForeground(MUTED);
+        header.add(title);
+        header.add(Box.createVerticalStrut(4));
+        header.add(subtitle);
+        root.add(header, BorderLayout.NORTH);
+
+        JPanel box = new JPanel(new BorderLayout()) {
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = smooth(g);
+                g2.setColor(WHITE);
+                g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 14, 14);
+                g2.setColor(LINE);
+                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 14, 14);
+                g2.dispose();
+            }
+        };
+        box.setOpaque(false);
+        box.setBorder(new EmptyBorder(14, 16, 14, 16));
+
+        JTextArea details = new JTextArea(
+                "Course:   ICS26012 — Operating Systems (Alternative Assessment)\n" +
+                "Section:  3ITG\n" +
+                "Team Members & Assigned Modules:\n" +
+                "  • Melvin Merin              - FCFS CPU Scheduling & Gantt Chart\n" +
+                "  • Lance Simeon              - Round Robin CPU Scheduling & Metrics\n" +
+                "  • Eldridge Reñosa           - C-SCAN Disk Scheduling & Seek Graph\n" +
+                "  • Gian Cayari               - C-LOOK Disk Scheduling & Main Menu"
+        );
+        details.setEditable(false);
+        details.setOpaque(false);
+        details.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+        details.setForeground(TEXT);
+        box.add(details, BorderLayout.CENTER);
+        root.add(box, BorderLayout.CENTER);
+
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        footer.setOpaque(false);
+        PillButton closeBtn = new PillButton("Close", BLUE, false);
+        closeBtn.addActionListener(e -> dialog.dispose());
+        footer.add(closeBtn);
+        root.add(footer, BorderLayout.SOUTH);
+
+        dialog.setContentPane(root);
+        dialog.pack();
+        dialog.setSize(Math.max(540, dialog.getWidth()), Math.max(360, dialog.getHeight()));
+        dialog.setLocationRelativeTo(this);
+
+        // Close automatically when clicking outside of the dialog or pressing Escape
+        dialog.addWindowFocusListener(new WindowAdapter() {
+            @Override
+            public void windowLostFocus(WindowEvent e) {
+                dialog.dispose();
+            }
+        });
+        dialog.getRootPane().registerKeyboardAction(
+                e -> dialog.dispose(),
+                KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0),
+                JComponent.WHEN_IN_FOCUSED_WINDOW
+        );
+
+        dialog.setVisible(true);
+        dialog.requestFocus();
     }
 
     private JPanel buildTopbar() {
@@ -443,9 +496,6 @@ public class SchedulingSimulator extends JFrame {
             content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
             content.setBorder(new EmptyBorder(28, 32, 32, 32));
 
-            content.add(buildHero());
-            content.add(Box.createVerticalStrut(30));
-
             content.add(sectionHeader("CPU Scheduling", "Process execution and CPU performance", BLUE));
             content.add(Box.createVerticalStrut(12));
             JPanel cpu = new JPanel(new GridLayout(1, 2, 20, 0));
@@ -481,102 +531,6 @@ public class SchedulingSimulator extends JFrame {
             sp.getVerticalScrollBar().setUnitIncrement(18);
             homeScroll = sp;
             add(sp, BorderLayout.CENTER);
-        }
-
-        private JPanel buildHero() {
-            JPanel hero = new JPanel(new BorderLayout(24, 0)) {
-                protected void paintComponent(Graphics g) {
-                    Graphics2D g2 = smooth(g);
-                    int w = getWidth(), h = getHeight();
-                    Shape clip = new java.awt.geom.RoundRectangle2D.Double(0, 0, w, h, 22, 22);
-                    g2.setClip(clip);
-                    g2.setPaint(new GradientPaint(0, 0, new Color(0x16, 0x1E, 0x38), w, h, new Color(0x34, 0x45, 0xB4)));
-                    g2.fill(clip);
-                    g2.setColor(new Color(255, 255, 255, 12));
-                    g2.fillOval(w - 260, -150, 420, 420);
-                    g2.setColor(new Color(255, 255, 255, 9));
-                    g2.fillOval(w - 120, h - 120, 260, 260);
-                    g2.dispose();
-                }
-            };
-            hero.setOpaque(false);
-            hero.setAlignmentX(LEFT_ALIGNMENT);
-            hero.setBorder(new EmptyBorder(26, 34, 26, 34));
-            hero.setMaximumSize(new Dimension(Integer.MAX_VALUE, 232));
-            hero.setPreferredSize(new Dimension(600, 232));
-
-            JPanel text = new JPanel();
-            text.setOpaque(false);
-            text.setLayout(new BoxLayout(text, BoxLayout.Y_AXIS));
-            JLabel eyebrow = new JLabel("WELCOME TO SCHEDULELAB");
-            eyebrow.setForeground(new Color(0xA9, 0xB8, 0xFF));
-            eyebrow.setFont(BASE.deriveFont(Font.BOLD, 11f));
-            JLabel h = new JLabel("Visualize how schedulers think.");
-            h.setFont(BASE.deriveFont(Font.BOLD, 28f));
-            h.setForeground(WHITE);
-            JLabel p1 = new JLabel("Simulate CPU processes and disk-head movement step by step,");
-            JLabel p2 = new JLabel("then compare waiting time, turnaround time and seek distance.");
-            for (JLabel p : new JLabel[]{p1, p2}) {
-                p.setFont(BASE.deriveFont(Font.PLAIN, 13f));
-                p.setForeground(new Color(203, 213, 238));
-            }
-            JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-            actions.setOpaque(false);
-            PillButton start = new PillButton("Start with FCFS  →", BLUE, false);
-            start.addActionListener(e -> showPage("fcfs"));
-            PillButton disk = new PillButton("Explore disk scheduling", BLUE, true);
-            disk.addActionListener(e -> showPage("cscan"));
-            actions.add(start); actions.add(Box.createHorizontalStrut(10)); actions.add(disk);
-            for (JComponent c : new JComponent[]{eyebrow, h, p1, p2, actions}) c.setAlignmentX(LEFT_ALIGNMENT);
-            text.add(Box.createVerticalGlue());
-            text.add(eyebrow); text.add(Box.createVerticalStrut(8));
-            text.add(h); text.add(Box.createVerticalStrut(8));
-            text.add(p1); text.add(p2);
-            text.add(Box.createVerticalStrut(20));
-            text.add(actions);
-            text.add(Box.createVerticalGlue());
-            hero.add(text, BorderLayout.CENTER);
-
-            // Stat tiles
-            JPanel stats = new JPanel(new GridLayout(2, 2, 10, 10));
-            stats.setOpaque(false);
-            stats.setPreferredSize(new Dimension(280, 0));
-            stats.add(statTile("4", "Algorithms"));
-            stats.add(statTile("2", "Categories"));
-            stats.add(statTile("10", "Max processes"));
-            stats.add(statTile("200", "Max requests"));
-            JPanel statWrap = new JPanel(new GridBagLayout());
-            statWrap.setOpaque(false);
-            GridBagConstraints gc = new GridBagConstraints();
-            gc.fill = GridBagConstraints.BOTH; gc.weightx = 1; gc.weighty = 1;
-            statWrap.add(stats, gc);
-            statWrap.setPreferredSize(new Dimension(290, 0));
-            hero.add(statWrap, BorderLayout.EAST);
-            return hero;
-        }
-
-        private JPanel statTile(String value, String label) {
-            JPanel t = new JPanel() {
-                protected void paintComponent(Graphics g) {
-                    Graphics2D g2 = smooth(g);
-                    g2.setColor(new Color(255, 255, 255, 22));
-                    g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 14, 14);
-                    g2.setColor(new Color(255, 255, 255, 36));
-                    g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 14, 14);
-                    g2.dispose();
-                }
-            };
-            t.setOpaque(false);
-            t.setLayout(new BoxLayout(t, BoxLayout.Y_AXIS));
-            t.setBorder(new EmptyBorder(12, 16, 10, 12));
-            JLabel v = new JLabel(value);
-            v.setFont(BASE.deriveFont(Font.BOLD, 24f));
-            v.setForeground(WHITE);
-            JLabel l = new JLabel(label);
-            l.setFont(BASE.deriveFont(Font.PLAIN, 11f));
-            l.setForeground(new Color(203, 213, 238));
-            t.add(Box.createVerticalGlue()); t.add(v); t.add(l); t.add(Box.createVerticalGlue());
-            return t;
         }
 
         private JPanel sectionHeader(String title, String sub, Color accent) {
