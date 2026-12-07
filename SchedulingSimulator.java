@@ -6,13 +6,8 @@ import java.awt.event.*;
 import java.util.*;
 import java.util.List;
 
-/**
- * Unified CPU and Disk Scheduling Simulator.
- * Algorithms: FCFS, Round Robin, C-SCAN, and C-LOOK.
- * CPU scheduling is limited to 10 processes.
- */
 public class SchedulingSimulator extends JFrame {
-    // ---- Design tokens ----
+
     private static final Color NAVY = new Color(0x11, 0x18, 0x27);
     private static final Color NAVY_2 = new Color(0x1B, 0x25, 0x3B);
     private static final Color BLUE = new Color(0x4F, 0x6B, 0xED);
@@ -27,7 +22,7 @@ public class SchedulingSimulator extends JFrame {
     private static final String FONT_FAMILY = pickFont();
     private static final Font BASE = new Font(FONT_FAMILY, Font.PLAIN, 13);
 
-    /** Prefers Inter, then other modern sans-serif fonts, and finally the Swing default. */
+
     private static String pickFont() {
         Set<String> have = new HashSet<>(Arrays.asList(
                 GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames()));
@@ -122,7 +117,7 @@ public class SchedulingSimulator extends JFrame {
         side.add(new NavItem("About", "about", null, this::showAboutDialog));
         side.add(Box.createVerticalGlue());
 
-        // Footer status card
+
         JPanel info = new JPanel() {
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = smooth(g);
@@ -173,7 +168,7 @@ public class SchedulingSimulator extends JFrame {
         return n;
     }
 
-    /** Sidebar entry with icon, hover highlight and an accent bar when selected. */
+
     private static class NavItem extends JComponent {
         private final String text, icon, tag;
         private boolean hover, selected;
@@ -237,7 +232,7 @@ public class SchedulingSimulator extends JFrame {
         }
     }
 
-    /** Draws the small line icons used by the sidebar and the overview cards. */
+
     private static void drawIcon(Graphics2D g0, String kind, int x, int y, int s, Color c) {
         Graphics2D g = (Graphics2D) g0.create();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -257,13 +252,13 @@ public class SchedulingSimulator extends JFrame {
                 g.fillRoundRect(o + a + gap, o + a + gap, a + 1, a + 1, 3, 3);
                 break;
             }
-            case "fcfs": { // queue of bars stepping to the right
+            case "fcfs": { 
                 g.fillRoundRect((int) (1 * u), (int) (2 * u), (int) (7 * u), (int) (3.6 * u), 3, 3);
                 g.fillRoundRect((int) (5 * u), (int) (7.2 * u), (int) (7 * u), (int) (3.6 * u), 3, 3);
                 g.fillRoundRect((int) (9 * u), (int) (12.4 * u), (int) (8 * u), (int) (3.6 * u), 3, 3);
                 break;
             }
-            case "rr": { // circular arrow
+            case "rr": {
                 double r = 6.6 * u, cx = 9 * u, cy = 9 * u;
                 g.draw(new java.awt.geom.Arc2D.Double(cx - r, cy - r, 2 * r, 2 * r, 40, 280, java.awt.geom.Arc2D.OPEN));
                 double ax = cx + r * Math.cos(Math.toRadians(40)), ay = cy - r * Math.sin(Math.toRadians(40));
@@ -274,7 +269,7 @@ public class SchedulingSimulator extends JFrame {
                 break;
             }
             case "cscan":
-            case "clook": { // sweep line with a wrap-around return arc
+            case "clook": { 
                 boolean scan = kind.equals("cscan");
                 g.drawLine((int) (2 * u), (int) (5 * u), (int) (15 * u), (int) (5 * u));
                 g.drawLine((int) (12 * u), (int) (2.4 * u), (int) (15 * u), (int) (5 * u));
@@ -366,7 +361,7 @@ public class SchedulingSimulator extends JFrame {
         dialog.setSize(Math.max(540, dialog.getWidth()), Math.max(360, dialog.getHeight()));
         dialog.setLocationRelativeTo(this);
 
-        // Close automatically when clicking outside of the dialog or pressing Escape
+
         dialog.addWindowFocusListener(new WindowAdapter() {
             @Override
             public void windowLostFocus(WindowEvent e) {
@@ -410,7 +405,7 @@ public class SchedulingSimulator extends JFrame {
         return top;
     }
 
-    /** Rounded pill label with a tinted background. */
+
     private static class Badge extends JLabel {
         private final Color accent;
         Badge(String text, Color accent) {
@@ -447,7 +442,7 @@ public class SchedulingSimulator extends JFrame {
             SwingUtilities.invokeLater(() -> homeScroll.getViewport().setViewPosition(new Point(0, 0)));
     }
 
-    /** Scroll-friendly panel that always matches the viewport width. */
+
     private static class WidthTracking extends JPanel implements Scrollable {
         WidthTracking() { setOpaque(false); }
         public Dimension getPreferredScrollableViewportSize() { return getPreferredSize(); }
@@ -457,7 +452,7 @@ public class SchedulingSimulator extends JFrame {
         public boolean getScrollableTracksViewportHeight() { return false; }
     }
 
-    /** Filled rounded button with hover feedback, used for primary calls to action. */
+
     private static class PillButton extends JButton {
         private final Color base; private final boolean ghost;
         PillButton(String text, Color base, boolean ghost) {
@@ -565,7 +560,7 @@ public class SchedulingSimulator extends JFrame {
         private JPanel algorithmCard(String icon, String name, String shortName, String category, String trait,
                                      String desc, Color accent, Runnable action) {
             final boolean[] hover = {false};
-            final int SH = 8; // room around the card for the soft shadow
+            final int SH = 8; 
             JPanel card = new JPanel(new BorderLayout(0, 14)) {
                 protected void paintComponent(Graphics g) {
                     Graphics2D g2 = smooth(g);
@@ -590,7 +585,7 @@ public class SchedulingSimulator extends JFrame {
             card.setPreferredSize(new Dimension(300, 262));
             card.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
-            // Header: icon tile + badges
+            
             JPanel upper = new JPanel(new BorderLayout());
             upper.setOpaque(false);
             JComponent tile = new JComponent() {
@@ -611,7 +606,7 @@ public class SchedulingSimulator extends JFrame {
             upper.add(badges, BorderLayout.EAST);
             card.add(upper, BorderLayout.NORTH);
 
-            // Body
+           
             JPanel middle = new JPanel();
             middle.setOpaque(false);
             middle.setLayout(new BoxLayout(middle, BoxLayout.Y_AXIS));
@@ -746,7 +741,7 @@ public class SchedulingSimulator extends JFrame {
         h.setReorderingAllowed(false);
     }
 
-    // --------------------------- CPU SCHEDULING ---------------------------
+   
     private class CpuPanel extends JPanel {
         private final boolean roundRobin;
         private final DefaultTableModel inputModel = new DefaultTableModel(
@@ -923,7 +918,7 @@ public class SchedulingSimulator extends JFrame {
             int start=time,run=Math.min(quantum,p.remaining);
             time+=run;p.remaining-=run;busy+=run;
             seg.add(new CpuSegment(p.id,start,time));
-            // New arrivals at the slice boundary enter before the preempted process.
+            
             while(next<sorted.size()&&sorted.get(next).arrival<=time)q.addLast(sorted.get(next++));
             if(p.remaining>0)q.addLast(p);
             else { p.completion=time; done++; }
@@ -969,7 +964,6 @@ public class SchedulingSimulator extends JFrame {
         }
     }
 
-    // ---------------------------- DISK SCHEDULING -------------------------
     private class DiskPanel extends JPanel {
         private final boolean cscan;
         private final JTextField queueField=new JTextField("98, 183, 37, 122, 14, 124, 65, 67");
